@@ -1,0 +1,17 @@
+<h4 class="mb-3">All Expenses</h4>
+
+@if (service.transactionCount() === 0) {
+  <div class="alert alert-info">No expenses yet.</div>
+} @else {
+  <div class="row g-3">
+    @for (expense of service.expenses(); track expense.id) {
+      <div class="col-md-6 col-lg-4">
+        <app-expense-item
+          [expense]="expense"
+          (deleteExpense)="onDelete(expense.id)"
+          (editExpense)="onEdit(expense.id)"
+        />
+      </div>
+    }
+  </div>
+}

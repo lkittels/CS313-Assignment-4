@@ -1,0 +1,22 @@
+<div class="card h-100" [class.border-danger]="isHighExpense()">
+  <div class="card-body">
+    <h5 class="card-title">{{ expense().title }}</h5>
+    <p class="card-text mb-1">
+      Amount:
+      <strong [class.text-danger]="isHighExpense()">
+        {{ expense().amount | currency }}
+      </strong>
+    </p>
+    <p class="card-text">
+      Category:
+      <span [ngStyle]="{ 'background-color': categoryColor(), color: 'white' }">
+        {{ expense().category }}
+      </span>
+    </p>
+
+    <div class="d-flex gap-2">
+      <button class="btn btn-sm btn-outline-danger" (click)="onDelete()">Delete</button>
+      <button class="btn btn-sm btn-outline-warning" (click)="onEdit()">Edit</button>
+    </div>
+  </div>
+</div>
